@@ -13,7 +13,7 @@ works through it.
    the buffer's pH, the base/acid ratio for the fish's pH, and what adding acid does.
 4. **Titrate a sample:** a weak acid with NaOH or a weak base with HCl: the equivalence volume, the pH at
    half-equivalence (pKa) and at equivalence, and the right indicator. The curve draws in on the projector.
-5. **Salts** (optional): acidic, basic or neutral salts, and Ka × Kb = Kw.
+5. **Salts:** acidic, basic or neutral salts, and Ka × Kb = Kw.
 
 Numbers are typed as decimals or powers of ten (`4.75`, `1.8e-5`, `1.8 x 10^-5`) and checked with a tolerance (pH
 ±0.03, other values a few percent), so rounding and the "x is small" approximation both pass. Common slips get their own

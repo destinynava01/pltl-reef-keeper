@@ -33,7 +33,7 @@ export const SLIDES = [
   },
   {
     title: 'The rounds',
-    text: 'Test the water (strong acids and bases), Weak acids (Ka and ICE tables), Buffer the tank (Henderson–Hasselbalch, for your own fish), Titrate a sample (the curve, step by step), and Salts (acidic, basic or neutral; optional).',
+    text: 'Test the water (strong acids and bases), Weak acids (Ka and ICE tables), Buffer the tank (Henderson–Hasselbalch, for your own fish), Titrate a sample (the curve, step by step), and Salts (acidic, basic or neutral).',
     art: (
       <Panel>
         <ol className="space-y-1 text-base">
@@ -41,7 +41,7 @@ export const SLIDES = [
           <li>🧪 <b>Weak acids</b></li>
           <li>⚖️ <b>Buffer the tank</b></li>
           <li>📈 <b>Titrate a sample</b></li>
-          <li>🧂 <b>Salts</b> <span className="text-muted">(optional)</span></li>
+          <li>🧂 <b>Salts</b></li>
         </ol>
       </Panel>
     ),
