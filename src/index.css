@@ -1,0 +1,176 @@
+@import "tailwindcss";
+
+/*
+  The look: a public aquarium after hours. Deep ocean blue with light rays from the surface and drifting bubbles,
+  glassy panels like tank fronts, teal for titles and main buttons, and a coral badge on each panel. The token names
+  match the other PLTL games so shared pieces keep working.
+*/
+@theme {
+  --color-board: #031a2b;      /* the deep */
+  --color-card: #082a42;       /* tank glass */
+  --color-panel: #0d3654;      /* inputs, rows inside panels */
+  --color-hover: #134768;
+  --color-line: #1f5a80;
+  --color-ink: #e6f6ff;
+  --color-muted: #9cc3d9;
+  --color-accent: #2dd4bf;     /* teal: main buttons, titles */
+  --color-accent-soft: #0c3b3c;
+  --color-on-accent: #022b27;
+  --color-spike: #fde68a;      /* points */
+  --color-fire: #fb7185;       /* coral: the end button */
+  --color-info: #7dd3fc;
+  --color-ok: #6ee7b7;
+  --color-ok-soft: #0f3b2f;
+  --color-bad: #fda4af;
+  --color-bad-soft: #3f1622;
+  --color-warn: #fbbf24;
+  --color-warn-soft: #3a2c0c;
+  --font-display: "Fredoka", "Nunito", system-ui, sans-serif;
+  --font-body: "Inter", system-ui, sans-serif;
+}
+
+body {
+  font-family: var(--font-body);
+  background: var(--color-board);
+  color: var(--color-ink);
+}
+
+/* The deep: light rays from the surface, and faint bubbles drifting up */
+.lab-bg {
+  background-color: var(--color-board);
+  background-image:
+    radial-gradient(ellipse at 50% -20%, rgb(125 211 252 / 0.22), transparent 55%),
+    linear-gradient(100deg, transparent 30%, rgb(125 211 252 / 0.05) 34%, transparent 40%, transparent 58%, rgb(125 211 252 / 0.04) 62%, transparent 68%),
+    radial-gradient(circle at 20% 30%, rgb(255 255 255 / 0.07) 2px, transparent 3px),
+    radial-gradient(circle at 70% 80%, rgb(255 255 255 / 0.05) 3px, transparent 4px),
+    linear-gradient(#05324f, #031a2b 60%, #020f1b);
+  background-size: auto, auto, 120px 160px, 180px 220px, auto;
+  background-attachment: fixed;
+}
+
+/* A panel of tank glass; "pinned" ones get a coral badge */
+.paper {
+  position: relative;
+  background: linear-gradient(rgb(255 255 255 / 0.05), transparent 40%), var(--color-card);
+  border: 1px solid var(--color-line);
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.12), 0 14px 34px rgb(0 0 0 / 0.45);
+}
+.pinned::before {
+  content: "";
+  position: absolute;
+  top: -12px;
+  left: calc(50% - 13px);
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 38% 35%, #fecdd3, #fb7185 55%, #e11d48);
+  box-shadow: 0 3px 6px rgb(0 0 0 / 0.4);
+}
+.pinned::after {
+  content: "🐚";
+  position: absolute;
+  top: -10px;
+  left: calc(50% - 8px);
+  width: 16px;
+  text-align: center;
+  font-size: 12px;
+  line-height: 22px;
+}
+
+/* The "TANK COMPLETE" stamp */
+.stamp {
+  display: inline-block;
+  font-family: var(--font-display);
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--color-accent);
+  border: 3px solid var(--color-accent);
+  border-radius: 999px;
+  padding: 0.1em 0.7em;
+  transform: rotate(-3deg);
+}
+@keyframes stamp-in {
+  0% { transform: rotate(-3deg) scale(1.8); opacity: 0; }
+  60% { transform: rotate(-3deg) scale(0.94); opacity: 1; }
+  100% { transform: rotate(-3deg) scale(1); opacity: 1; }
+}
+.stamp-in { animation: stamp-in 0.4s ease-out both; }
+
+/* A small label */
+.tag {
+  display: inline-block;
+  font-family: var(--font-display);
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--color-on-accent);
+  background: linear-gradient(#5eead4, #14b8a6);
+  border-radius: 6px;
+  padding: 0.1em 0.6em;
+}
+
+/* Title lettering: sunlit teal */
+.gilded {
+  font-family: var(--font-display);
+  font-weight: 700;
+  background: linear-gradient(#ccfbf1, #2dd4bf 55%, #0e9f8e);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* ---- The tank ---- */
+/* A fish swims across, turns around, and swims back */
+@keyframes swim {
+  0% { transform: translateX(0) scaleX(1); }
+  48% { transform: translateX(var(--dist, 250px)) scaleX(1); }
+  52% { transform: translateX(var(--dist, 250px)) scaleX(-1); }
+  98% { transform: translateX(0) scaleX(-1); }
+  100% { transform: translateX(0) scaleX(1); }
+}
+.swim { animation: swim 12s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
+@keyframes bob {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(var(--bob, 3px)); }
+}
+.bob { animation: bob 2.4s ease-in-out infinite; }
+@keyframes sway {
+  0%, 100% { transform: rotate(-4deg); }
+  50% { transform: rotate(4deg); }
+}
+.sway { animation: sway 4.5s ease-in-out infinite; }
+@keyframes bubble {
+  0% { transform: translateY(0); opacity: 0; }
+  10% { opacity: 0.8; }
+  100% { transform: translateY(-190px); opacity: 0; }
+}
+.bubble { animation: bubble 4s ease-in infinite; }
+@keyframes draw {
+  from { stroke-dasharray: 2000; stroke-dashoffset: 2000; }
+  to { stroke-dasharray: 2000; stroke-dashoffset: 0; }
+}
+.draw { animation: draw 1.6s ease-out both; }
+
+/* A wrong try: the panel shakes */
+@keyframes shake {
+  0%, 100% { transform: translateX(0); }
+  25% { transform: translateX(-5px); }
+  50% { transform: translateX(5px); }
+  75% { transform: translateX(-3px); }
+}
+.shake { animation: shake 0.35s ease-in-out; }
+@keyframes pop {
+  0% { transform: scale(0.85); opacity: 0; }
+  100% { transform: scale(1); opacity: 1; }
+}
+.pop { animation: pop 0.3s ease-out both; }
+
+@media (prefers-reduced-motion: reduce) {
+  .stamp-in, .shake, .pop, .draw, .sway, .bubble, .bob { animation: none; }
+  .swim { animation-duration: 60s !important; }
+}
+
+/* Bigger screens (projectors, big monitors): everything a little larger so it reads from the back of the room. */
+@media (min-width: 1600px) { html { font-size: 106.25%; } }
+@media (min-width: 1900px) { html { font-size: 112.5%; } }
