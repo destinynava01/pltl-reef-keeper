@@ -2,10 +2,12 @@ import { phColor } from './phColor'
 
 // The team's titration curve: pH against mL of titrant. It draws in as the team works through the titration round
 // (the start, then to half-equivalence, then equivalence, then past it), with the marks they've found.
-const W = 400, H = 210, L = 34, R = 10, T = 12, B = 28
+const W = 400, L = 34, R = 10, T = 12, B = 28
 
-export default function Curve({ curve, className = '' }) {
+// compact: a short strip for the projector's team cards (fewer labels, no caption)
+export default function Curve({ curve, compact = false, className = '' }) {
   if (!curve) return null
+  const H = compact ? 120 : 210
   const x = (v) => L + (v / curve.span) * (W - L - R)
   const y = (ph) => T + (1 - ph / 14) * (H - T - B)
   const pts = curve.points
@@ -18,7 +20,7 @@ export default function Curve({ curve, className = '' }) {
         {Array.from({ length: 14 }, (_, i) => (
           <rect key={i} x={L} y={y(i + 1)} width={W - L - R} height={y(i) - y(i + 1)} fill={phColor(i + 0.5)} opacity="0.07" />
         ))}
-        {[0, 2, 4, 6, 7, 8, 10, 12, 14].map((ph) => (
+        {(compact ? [0, 7, 14] : [0, 2, 4, 6, 7, 8, 10, 12, 14]).map((ph) => (
           <g key={ph}>
             <line x1={L} x2={W - R} y1={y(ph)} y2={y(ph)} stroke="#9cc3d9" strokeOpacity={ph === 7 ? 0.35 : 0.12} strokeDasharray={ph === 7 ? '4 4' : ''} />
             <text x={L - 6} y={y(ph) + 4} textAnchor="end" fontSize="11" fill="#9cc3d9">{ph}</text>
@@ -43,7 +45,7 @@ export default function Curve({ curve, className = '' }) {
         ))}
         {pts.length === 0 && <text x={(W + L) / 2} y={H / 2} textAnchor="middle" fontSize="13" fill="#9cc3d9">The curve draws in as you titrate</text>}
       </svg>
-      <figcaption className="mt-1 text-xs text-muted">{curve.sample} titrated with {curve.titrant}</figcaption>
+      {!compact && <figcaption className="mt-1 text-xs text-muted">{curve.sample} titrated with {curve.titrant}</figcaption>}
     </figure>
   )
 }

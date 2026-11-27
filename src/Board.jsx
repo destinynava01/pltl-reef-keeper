@@ -85,14 +85,25 @@ export default function Board({ session, onLobby, onNewGame }) {
       </header>
       {error && <p className="mx-auto mt-3 max-w-7xl rounded-lg bg-bad-soft px-3 py-2 font-bold text-bad">{error}</p>}
 
-      <section className={`mx-auto mt-8 grid max-w-7xl gap-6 ${board.teams.length > 1 ? 'lg:grid-cols-2' : 'max-w-3xl'} ${board.teams.length > 4 ? '2xl:grid-cols-3' : ''}`}>
-        {board.teams.map((t) => <TeamCard key={t.index} team={t} serverNow={serverNow} onPeek={() => setPeek({ index: t.index, name: t.name })} />)}
+      <section className="mt-6 space-y-6">
+        {rows(board.teams).map((row, r) => (
+          <div key={r} className="mx-auto grid gap-4" style={{ maxWidth: `${row.length * 20}rem`, gridTemplateColumns: `repeat(${row.length}, minmax(0, 1fr))` }}>
+            {row.map((t) => <TeamCard key={t.index} team={t} serverNow={serverNow} onPeek={() => setPeek({ index: t.index, name: t.name })} />)}
+          </div>
+        ))}
       </section>
       {peek && <Peek call={call} team={{ ...peek, color: board.teams[peek.index]?.color }} stamp={board} onClose={() => setPeek(null)} />}
     </main>
   )
 }
 
+
+// Up to 4 tanks per row (5 teams: 3 + 2, so neither row is a sliver)
+function rows(teams) {
+  if (teams.length <= 4) return [teams]
+  const first = Math.ceil(teams.length / 2)
+  return [teams.slice(0, first), teams.slice(first)]
+}
 
 function TeamCard({ team, serverNow, onPeek }) {
   const c = team.case
@@ -104,44 +115,44 @@ function TeamCard({ team, serverNow, onPeek }) {
   const cur = f.current
   return (
     <article className={`paper pinned rounded-xl ${fresh && e.kind === 'wrong' ? 'shake' : ''}`} key={fresh && e.kind === 'wrong' ? e.at : 'card'}>
-      <div className="flex items-start justify-between gap-2 border-b border-line px-4 pb-3 pt-4">
+      <div className="flex items-start justify-between gap-2 border-b border-line px-3 pb-2 pt-3">
         <div className="min-w-0">
-          <h2 className="truncate font-display text-xl font-bold" style={{ color: team.color }}>{team.name}</h2>
+          <h2 className="truncate font-display text-lg font-bold" style={{ color: team.color }}>{team.name}</h2>
           <p className="truncate text-sm text-muted">{f.tank.species.name} · {team.members.join(', ')}</p>
         </div>
         <div className="text-right">
-          <p className="font-display text-2xl text-spike">{c.points}</p>
-          <p className="text-sm text-muted">points</p>
+          <p className="font-display text-xl text-spike">{c.points}</p>
+          <p className="text-xs text-muted">points</p>
         </div>
       </div>
 
-      <div className="px-4 pt-3">
-        <ol className="flex flex-wrap gap-1.5">
+      <div className="px-3 pt-2">
+        <ol className="flex flex-wrap gap-1">
           {f.rounds.map((r) => {
             const meta = roundOf(r.id)
             const done = r.done === r.steps
             const now = !c.finished && cur?.round === r.id
             return (
-              <li key={r.id} title={meta.title} className={`rounded-md px-2 py-1 text-xs font-bold ${done ? 'bg-ok-soft text-ok' : now ? 'bg-accent-soft text-accent' : 'bg-panel text-muted'}`}>
+              <li key={r.id} title={meta.title} className={`rounded-md px-1.5 py-0.5 text-xs font-bold ${done ? 'bg-ok-soft text-ok' : now ? 'bg-accent-soft text-accent' : 'bg-panel text-muted'}`}>
                 {meta.emoji} {r.done}/{r.steps}
               </li>
             )
           })}
         </ol>
-        <div className="mt-3">
+        <div className="mt-2">
           {c.finished ? (
-            <p className="pb-2 text-center"><Stamp className="text-2xl">{medal[c.finish_rank - 1] ?? ''} Tank complete</Stamp></p>
+            <p className="pb-2 text-center"><Stamp className="text-lg">{medal[c.finish_rank - 1] ?? ''} Tank complete</Stamp></p>
           ) : null}
           {/* The team's tank, and its titration curve once the team reaches that round */}
-          <Tank species={f.tank.species} ph={f.tank.ph} fish={fishOf(c)} className="overflow-hidden rounded-lg" />
-          {f.curve && f.curve.points.length > 0 && <Curve curve={f.curve} className="mt-2" />}
+          <Tank species={f.tank.species} ph={f.tank.ph} fish={fishOf(c)} compact className="overflow-hidden rounded-lg" />
+          {f.curve && f.curve.points.length > 0 && <Curve curve={f.curve} compact className="mt-2" />}
         </div>
       </div>
 
-      <div className="px-4 pb-4 pt-3">
+      <div className="px-3 pb-3 pt-2">
         {!c.finished && cur && (
           <div className="flex items-center justify-between gap-2">
-            <p className="min-w-0 text-sm">🐠 <b>{cur.title}</b> · lead: <b>{team.lead ?? '…'}</b>{c.misses ? <span className="text-bad"> · {c.misses} wrong</span> : ''}</p>
+            <p className="min-w-0 text-xs">🐠 <b>{cur.title}</b> · lead: <b>{team.lead ?? '…'}</b>{c.misses ? <span className="text-bad"> · {c.misses} wrong</span> : ''}</p>
             <button type="button" onClick={onPeek} className="shrink-0 rounded-md border border-line bg-panel px-2 py-1 text-xs font-bold text-accent hover:bg-hover" aria-label={`Peek at ${team.name}`}>👀 Peek</button>
           </div>
         )}

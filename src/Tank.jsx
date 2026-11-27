@@ -23,14 +23,15 @@ function Fish({ color, scale = 1 }) {
   )
 }
 
-export default function Tank({ species, ph = null, fish = 0, className = '', label = true }) {
+// compact: a shorter tank for the projector's team cards (a strip of water at the top is cropped)
+export default function Tank({ species, ph = null, fish = 0, className = '', label = true, compact = false }) {
   const color = phColor(ph)
   const ok = ph === null || (ph >= species.lo - 0.5 && ph <= species.hi + 0.5)
   const shown = Math.min(fish, 24)
   const scale = 0.85 * (species.size ?? 1)
   return (
     <div className={`relative ${className}`}>
-      <svg viewBox="0 0 400 220" className="block h-auto w-full" role="img" aria-label={`${species.name} tank: ${fish} fish${ph !== null ? `, water at pH ${ph.toFixed(1)}` : ''}`}>
+      <svg viewBox={compact ? "0 34 400 186" : "0 0 400 220"} className="block h-auto w-full" role="img" aria-label={`${species.name} tank: ${fish} fish${ph !== null ? `, water at pH ${ph.toFixed(1)}` : ''}`}>
         <defs>
           <linearGradient id="glass" x1="0" y1="0" x2="0" y2="1">
             <stop offset="0" stopColor="#ffffff" stopOpacity="0.22" />
